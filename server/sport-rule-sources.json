@@ -1,0 +1,5 @@
+{
+  "football": {"authority":"IFAB","source_url":"https://www.theifab.com/laws-of-the-game-documents/","version":"not-yet-verified","effective_from":null,"checked_at":null,"review_status":"reference-only; verify edition before production use"},
+  "basketball": {"authority":"FIBA","source_url":"https://about.fiba.basketball/en/services/resource-hub/downloads","version":"not-yet-verified","effective_from":null,"checked_at":null,"review_status":"reference-only; ARENA standings engine not implemented"},
+  "volleyball": {"authority":"FIVB","source_url":"https://www.fivb.com/volleyball/the-game/official-volleyball-rules/","version":"not-yet-verified","effective_from":null,"checked_at":null,"review_status":"reference-only; ARENA standings engine not implemented"}
+}
