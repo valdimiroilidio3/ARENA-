@@ -12,7 +12,7 @@ npm test
 npm run build
 ```
 
-For API-SPORTS / API-Football, copy `.env.example` to `.env`, then set `API_SPORTS_KEY` and `SPORTS_DATA_SYNC_ENABLED=true`. The API process reads `.env` server-side only; never set the key in a frontend variable. Rotate keys that have been pasted into public or shared chat. Without credentials, `/app/live` shows an explicit unconfigured state and internal competitions continue to work.
+For API-SPORTS / API-Football, copy `.env.example` to `.env`, then set `API_SPORTS_KEY` and `SPORTS_DATA_SYNC_ENABLED=true`. For Sportmonks live scores, set `SPORTMONKS_API_TOKEN` in the same server-only `.env`. The Sportmonks token is sent in the `Authorization` header and never in a URL or browser bundle. Rotate keys that have been pasted into public or shared chat. Without credentials, `/app/live` shows an explicit unconfigured state and internal competitions continue to work.
 
 ## Current sport engine
 
