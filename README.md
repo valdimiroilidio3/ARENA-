@@ -9,6 +9,13 @@ ARENA prototype built with React, TypeScript and Vite. Current competition and t
 - Live scores, calendar dates and sports-data queries keep the last successful browser-local response when storage permits. Cached sports data is marked as potentially stale; it is not an authoritative live update.
 - The app listens for browser history `popstate` and the Android/Cordova `backbutton` event to close overlays and return to the previous in-app route. Physical-device behavior still needs validation in the actual APK/WebView container.
 
+## Android / small-screen behavior
+
+- The PWA remains orientation-flexible and uses viewport safe-area insets for system bars and gesture areas.
+- Touch controls use larger target sizes on coarse pointers; small-screen cards wrap long team names, and forms use mobile-friendly input sizing/keyboard scrolling. The competition modal no longer opens the keyboard automatically.
+- External streaming links keep explicit external destinations and safe new-tab attributes in the browser.
+- This repository has no native Android wrapper/APK project and no login/authentication screen or auth provider. Native WebView external-intent behavior and account authentication cannot be corrected or certified here; they require the corresponding Android container/auth implementation.
+
 ## Run locally
 
 ```sh
