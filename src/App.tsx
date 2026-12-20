@@ -796,7 +796,7 @@ function App() {
                 </p>
                 <label className="field-label">
                   Nome da competição
-                  <input autoFocus placeholder="Ex.: Liga de Verão 2026" />
+                  <input type="text" enterKeyHint="next" placeholder="Ex.: Liga de Verão 2026" />
                 </label>
                 <label className="field-label">
                   Modalidade

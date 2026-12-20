@@ -1,0 +1,70 @@
+/* Touch, safe-area and WebView ergonomics. Kept separate from desktop design tokens. */
+:root{--arena-safe-top:env(safe-area-inset-top,0px);--arena-safe-right:env(safe-area-inset-right,0px);--arena-safe-bottom:env(safe-area-inset-bottom,0px);--arena-safe-left:env(safe-area-inset-left,0px);color-scheme:dark}
+html{min-height:100%;scroll-padding-top:calc(64px + var(--arena-safe-top));-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
+body{min-width:320px;min-height:100vh;min-height:100dvh;overflow-x:hidden;overscroll-behavior-x:none;-webkit-tap-highlight-color:transparent}
+#root,.app-shell,.main-area{min-height:100vh;min-height:100dvh}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lime,#b9ff00);outline-offset:2px}
+input,select,textarea{scroll-margin-block:18vh;scrollbar-gutter:stable}
+.topbar{top:0;padding-top:var(--arena-safe-top);height:calc(64px + var(--arena-safe-top))}
+.content{padding-bottom:calc(24px + var(--arena-safe-bottom))}
+.sidebar{padding-top:max(24px,var(--arena-safe-top));padding-bottom:max(14px,var(--arena-safe-bottom));padding-left:max(14px,var(--arena-safe-left))}
+.toast{bottom:calc(15px + var(--arena-safe-bottom));left:max(25px,var(--arena-safe-left));right:max(25px,var(--arena-safe-right))}
+@media(pointer:coarse){
+  button,.nav-item,.filter-tabs button,.sports-tabs button,.fixture-card,.where-to-watch-links a,.ls-open-details,.ls-sheet-close,.icon-button,.team-view{min-height:44px;min-width:44px}
+  .nav-item{height:auto;padding-top:7px;padding-bottom:7px}
+  .filter-tabs button,.sports-tabs button{padding-inline:12px}
+  .icon-button{width:44px;height:44px}
+  .ls-sheet-close{width:44px;height:44px}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:calc(56px + var(--arena-safe-top))}
+  .topbar{height:calc(56px + var(--arena-safe-top));padding-right:max(15px,var(--arena-safe-right));padding-left:max(15px,var(--arena-safe-left))}
+  .content{padding-bottom:calc(20px + var(--arena-safe-bottom))}
+  .modal-backdrop{align-items:end;display:flex;padding:12px max(12px,var(--arena-safe-right)) calc(12px + var(--arena-safe-bottom)) max(12px,var(--arena-safe-left));overflow-y:auto}
+  .create-modal{width:100%;max-height:calc(100dvh - var(--arena-safe-top) - var(--arena-safe-bottom) - 24px);overflow-y:auto;overscroll-behavior:contain;padding:20px}
+  .cm-confirm{align-items:end;padding:12px max(12px,var(--arena-safe-right)) calc(12px + var(--arena-safe-bottom)) max(12px,var(--arena-safe-left));overflow-y:auto}
+  .cm-confirm>div{max-height:calc(100dvh - var(--arena-safe-top) - var(--arena-safe-bottom) - 24px);overflow-y:auto;overscroll-behavior:contain}
+  .field-label input,.field-label select,.sports-search input,.ops-options input,.ops-options select,.ops-score-fields input,.ops-schedule-editor input{min-height:44px;font-size:16px}
+  .sports-search{height:auto;min-height:48px;flex-wrap:wrap;padding:7px}
+  .sports-search input{flex:1 1 55%;width:0}
+  .sports-search button{min-height:44px;font-size:14px;padding-inline:12px}
+  .ls-sheet-backdrop{padding-bottom:var(--arena-safe-bottom)}
+  .ls-match-sheet{max-height:calc(88dvh - var(--arena-safe-top));padding-bottom:max(22px,var(--arena-safe-bottom))}
+  .where-to-watch-links a{min-height:44px}
+  .match-core,.calendar-match,.fixture-teams{min-width:0}
+  .match-league,.team,.calendar-team b,.fixture-meta,.fixture-footer{overflow-wrap:anywhere}
+  .team span,.calendar-team b,.fixture-teams b{white-space:normal;line-height:1.35}
+}
+@media(max-width:360px){
+  .content{padding-right:10px;padding-left:10px}
+  .live-scores-page{padding-inline:10px}
+  .ls-score-row{gap:4px}
+  .ls-team{gap:4px;font-size:12px}
+  .ls-sheet-teams{gap:5px}
+  .ls-sheet-teams>strong{font-size:30px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .topbar{position:sticky}
+  .content{padding-top:16px}
+  .sidebar{padding-top:max(12px,var(--arena-safe-top))}
+  .modal-backdrop,.cm-confirm{align-items:flex-start;overflow-y:auto}
+  .create-modal,.cm-confirm>div{margin-block:auto;max-height:calc(100dvh - var(--arena-safe-top) - var(--arena-safe-bottom) - 20px);overflow-y:auto}
+  .ls-sheet-backdrop{align-items:center}
+  .ls-match-sheet{max-height:calc(100dvh - var(--arena-safe-top) - var(--arena-safe-bottom) - 24px)}
+}
+@media(max-width:640px){
+  .activity-copy span{max-width:none;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  .team-info>b{white-space:normal;overflow-wrap:anywhere}
+  .calendar-league>header b,.calendar-league>header span,.calendar-detail{overflow-wrap:anywhere}
+  .calendar-toolbar>div b{text-wrap:balance}
+  .ops-match-line b{overflow-wrap:anywhere;white-space:normal}
+  .field-label input,.field-label select,.field-label textarea,.teams-toolbar input{font-size:16px}
+  .create-modal{scrollbar-gutter:stable}
+}
+.calendar-toolbar input[type="date"]{color-scheme:light}
+@media(min-width:641px) and (max-width:1050px){
+  .ls-grid{grid-template-columns:minmax(0,1fr)}
+  .calendar-match{grid-template-columns:100px minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+  .content{padding-right:18px;padding-left:18px}
+}

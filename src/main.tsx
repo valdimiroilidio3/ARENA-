@@ -5,6 +5,7 @@ import AppErrorBoundary from "./AppErrorBoundary";
 import "./style.css";
 import "./light-theme.css";
 import "./runtime.css";
+import "./android.css";
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
