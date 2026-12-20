@@ -2,6 +2,13 @@
 
 ARENA prototype built with React, TypeScript and Vite. Current competition and team records are browser-local; this repository does not yet include authentication or a database.
 
+## Offline and mobile behavior
+
+- The initial HTML shows an ARENA-branded startup screen; React render failures show a retry screen rather than a blank root.
+- Production registers `public/sw.js`: it caches the app shell/assets and serves the cached shell/offline page for navigations when the network is unavailable. API requests are intentionally not cached by the service worker.
+- Live scores, calendar dates and sports-data queries keep the last successful browser-local response when storage permits. Cached sports data is marked as potentially stale; it is not an authoritative live update.
+- The app listens for browser history `popstate` and the Android/Cordova `backbutton` event to close overlays and return to the previous in-app route. Physical-device behavior still needs validation in the actual APK/WebView container.
+
 ## Run locally
 
 ```sh
