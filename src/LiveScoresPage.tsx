@@ -8,6 +8,7 @@ import {
   Zap,
 } from "lucide-react";
 import WhereToWatch from "./WhereToWatch";
+import { orderFixturesForDisplay } from "./domain/live-scores.js";
 import {
   fixtureHasLiverpool,
   getCurrentScore,
@@ -345,11 +346,7 @@ export default function LiveScoresPage() {
     };
   }, [refresh]);
   const ordered = useMemo(
-    () =>
-      [...fixtures].sort(
-        (a, b) =>
-          Number(fixtureHasLiverpool(b)) - Number(fixtureHasLiverpool(a)),
-      ),
+    () => orderFixturesForDisplay(fixtures, fixtureHasLiverpool),
     [fixtures],
   );
   return (
