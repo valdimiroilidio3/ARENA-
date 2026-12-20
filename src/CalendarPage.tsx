@@ -351,7 +351,7 @@ function CalendarPage() {
                           <div className="calendar-detail">
                             {details || "Detalhes da partida indisponíveis"}
                           </div>
-                          <WhereToWatch />
+                          <WhereToWatch fixture={fixture} />
                         </article>
                       );
                     })}
