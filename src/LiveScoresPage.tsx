@@ -240,7 +240,7 @@ function MatchCard({
               {localTime(fixture.starting_at)}
               {fixture.venue?.name ? ` · ${fixture.venue.name}` : ""}
             </p>
-            <WhereToWatch expanded />
+            <WhereToWatch expanded fixture={fixture} />
           </section>
         </div>
       )}
