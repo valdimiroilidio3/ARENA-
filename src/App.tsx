@@ -3,6 +3,7 @@ import CompetitionModule from "./CompetitionModule";
 import SportsDataPanel from "./SportsDataPanel";
 import LiveScoresPage from "./LiveScoresPage";
 import CalendarPage from "./CalendarPage";
+import SettingsPage from "./SettingsPage";
 import NetworkStatus from "./NetworkStatus";
 import {
   Activity,
@@ -349,6 +350,8 @@ function App() {
             <SportsDataPanel />
           ) : path === "/app/live-scores" ? (
             <LiveScoresPage />
+          ) : active === "Definições" ? (
+            <SettingsPage />
           ) : active === "Equipas" ? (
             <TeamsHub notify={notify} />
           ) : (
