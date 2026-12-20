@@ -1,4 +1,4 @@
-const CACHE='arena-shell-v3';
+const CACHE='arena-shell-v4';
 const SHELL='/';
 const OFFLINE='/offline.html';
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(SHELL,{cache:'reload'});if(response.ok){await cache.put(SHELL,response.clone());const html=await response.text();const assets=[...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css))"/g)].map(match=>match[1]);await Promise.all(assets.map(async asset=>{try{const item=await fetch(asset);if(item.ok)await cache.put(asset,item)}catch{}}))}}catch{}try{await cache.addAll([OFFLINE,'/privacy.html','/manifest.webmanifest'])}catch{}await self.skipWaiting()})())});
