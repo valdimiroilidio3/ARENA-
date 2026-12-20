@@ -5,6 +5,7 @@ import LiveScoresPage from "./LiveScoresPage";
 import CalendarPage from "./CalendarPage";
 import SettingsPage from "./SettingsPage";
 import NetworkStatus from "./NetworkStatus";
+import "./home-matches.css";
 import {
   Activity,
   ArrowDownRight,
@@ -31,6 +32,7 @@ import {
   Search,
   Settings2,
   ShieldCheck,
+  Star,
   SlidersHorizontal,
   Sparkles,
   Swords,
@@ -155,6 +157,8 @@ function App() {
   const [query, setQuery] = useState("");
   const [toast, setToast] = useState("");
   const [tab, setTab] = useState("Todas");
+  const [matchFilter, setMatchFilter] = useState("Todos");
+  const [favoriteMatches, setFavoriteMatches] = useState<string[]>([]);
   const [notif, setNotif] = useState(false);
   const notify = (msg: string) => {
     setToast(msg);
@@ -177,6 +181,13 @@ function App() {
     document.addEventListener("backbutton", androidBack);
     return () => document.removeEventListener("backbutton", androidBack);
   }, [mobileOpen, createOpen, notif]);
+  const visibleMatches = matches.filter((match) => {
+    if (matchFilter === "Em direto") return match.state === "EM DIRETO";
+    if (matchFilter === "Hoje") return match.time.startsWith("Hoje");
+    if (matchFilter === "Favoritos")
+      return favoriteMatches.includes(match.home);
+    return true;
+  });
   const competitions = initialCompetitions.filter(
     (c) =>
       (tab === "Todas" || c.status === tab) &&
@@ -446,118 +457,7 @@ function App() {
                   alert
                 />
               </section>
-              <section className="feature-grid">
-                <div className="panel match-panel">
-                  <div className="panel-heading">
-                    <div>
-                      <div className="eyebrow">EM CAMPO ESTA SEMANA</div>
-                      <h2>Próximos jogos</h2>
-                    </div>
-                    <button
-                      className="text-link"
-                      onClick={() => go("/app/calendar")}
-                    >
-                      Ver calendário <ArrowRight size={14} />
-                    </button>
-                  </div>
-                  <div className="match-list">
-                    {matches.map((m, i) => (
-                      <div className="match-row" key={m.home}>
-                        <div className="match-league">
-                          <span
-                            className={i === 0 ? "live-dot" : "muted-dot"}
-                          />
-                          {m.league}
-                        </div>
-                        <div className="match-core">
-                          <div className="team">
-                            <div className={`team-badge badge-${i}`}>{m.a}</div>
-                            <span>{m.home}</span>
-                          </div>
-                          <div className="match-score">
-                            <b>—</b>
-                            <span>{m.time}</span>
-                          </div>
-                          <div className="team away">
-                            <span>{m.away}</span>
-                            <div className={`team-badge badge-${i + 1}`}>
-                              {m.b}
-                            </div>
-                          </div>
-                        </div>
-                        <div className="match-footer">
-                          <span
-                            className={`status ${i === 0 ? "status-live" : ""}`}
-                          >
-                            {i === 0 && <i />}
-                            {m.state}
-                          </span>
-                          <button
-                            className="icon-button row-arrow"
-                            onClick={() =>
-                              notify(`Detalhes: ${m.home} vs ${m.away}`)
-                            }
-                          >
-                            <ArrowRight size={16} />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="panel activity-panel">
-                  <div className="panel-heading">
-                    <div>
-                      <div className="eyebrow">TUDO SOB CONTROLO</div>
-                      <h2>Atividade recente</h2>
-                    </div>
-                    <button
-                      className="icon-button"
-                      onClick={() => notify("Atividade atualizada")}
-                    >
-                      <MoreHorizontal size={19} />
-                    </button>
-                  </div>
-                  <div className="activity-list">
-                    <ActivityItem
-                      icon="✓"
-                      tone="green"
-                      title="Nova equipa inscrita"
-                      text="União de Coimbra · Liga Arena"
-                      time="Há 18 min"
-                    />
-                    <ActivityItem
-                      icon="↗"
-                      tone="purple"
-                      title="Resultado submetido"
-                      text="Académica 3 — 1 Lousã FC"
-                      time="Há 1 hora"
-                    />
-                    <ActivityItem
-                      icon="＋"
-                      tone="orange"
-                      title="Inscrição pendente"
-                      text="Ribeira United · Taça Universitária"
-                      time="Há 3 horas"
-                    />
-                    <ActivityItem
-                      icon="◷"
-                      tone="blue"
-                      title="Jogo atualizado"
-                      text="AAC Futsal vs ISEC United"
-                      time="Ontem"
-                    />
-                  </div>
-                  <button
-                    className="activity-all"
-                    onClick={() =>
-                      notify("Estás a ver as atividades recentes.")
-                    }
-                  >
-                    Ver toda a atividade <ArrowRight size={14} />
-                  </button>
-                </div>
-              </section>
+
               <section className="panel competition-panel">
                 <div className="panel-heading comp-heading">
                   <div>
@@ -746,6 +646,157 @@ function App() {
                       <ArrowUpRight size={13} /> vs. mês anterior
                     </span>
                   </div>
+                </div>
+              </section>
+              <section className="feature-grid">
+                <div className="panel match-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <div className="eyebrow">EM CAMPO ESTA SEMANA</div>
+                      <h2>Próximos jogos</h2>
+                    </div>
+                    <button
+                      className="text-link"
+                      onClick={() => go("/app/calendar")}
+                    >
+                      Ver calendário <ArrowRight size={14} />
+                    </button>
+                  </div>
+                  <div
+                    className="home-match-filters"
+                    role="group"
+                    aria-label="Filtrar jogos"
+                  >
+                    {["Todos", "Em direto", "Hoje", "Favoritos"].map(
+                      (filter) => (
+                        <button
+                          key={filter}
+                          className={matchFilter === filter ? "selected" : ""}
+                          onClick={() => setMatchFilter(filter)}
+                        >
+                          {filter}
+                        </button>
+                      ),
+                    )}
+                  </div>
+                  <div className="match-list">
+                    {visibleMatches.map((m, i) => (
+                      <div className="match-row" key={m.home}>
+                        <div className="match-league">
+                          <span
+                            className={i === 0 ? "live-dot" : "muted-dot"}
+                          />
+                          {m.league}
+                        </div>
+                        <div className="match-core">
+                          <div className="team">
+                            <div className={`team-badge badge-${i}`}>{m.a}</div>
+                            <span>{m.home}</span>
+                          </div>
+                          <div className="match-score">
+                            <b>—</b>
+                            <span>{m.time}</span>
+                          </div>
+                          <div className="team away">
+                            <span>{m.away}</span>
+                            <div className={`team-badge badge-${i + 1}`}>
+                              {m.b}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="match-footer">
+                          <span
+                            className={`status ${i === 0 ? "status-live" : ""}`}
+                          >
+                            {i === 0 && <i />}
+                            {m.state}
+                          </span>
+                          <button
+                            className={`icon-button home-match-star ${favoriteMatches.includes(m.home) ? "is-favorite" : ""}`}
+                            aria-label={`${favoriteMatches.includes(m.home) ? "Remover" : "Adicionar"} ${m.home} aos favoritos`}
+                            aria-pressed={favoriteMatches.includes(m.home)}
+                            onClick={() =>
+                              setFavoriteMatches((current) =>
+                                current.includes(m.home)
+                                  ? current.filter((name) => name !== m.home)
+                                  : [...current, m.home],
+                              )
+                            }
+                          >
+                            <Star
+                              size={16}
+                              fill={
+                                favoriteMatches.includes(m.home)
+                                  ? "currentColor"
+                                  : "none"
+                              }
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                    {visibleMatches.length === 0 && (
+                      <div className="home-match-empty">
+                        {matchFilter === "Favoritos"
+                          ? "Ainda não guardaste jogos favoritos."
+                          : matchFilter === "Em direto"
+                            ? "Não há jogos em direto neste momento."
+                            : "Não há jogos para este filtro."}
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className="panel activity-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <div className="eyebrow">TUDO SOB CONTROLO</div>
+                      <h2>Atividade recente</h2>
+                    </div>
+                    <button
+                      className="icon-button"
+                      onClick={() => notify("Atividade atualizada")}
+                    >
+                      <MoreHorizontal size={19} />
+                    </button>
+                  </div>
+                  <div className="activity-list">
+                    <ActivityItem
+                      icon="✓"
+                      tone="green"
+                      title="Nova equipa inscrita"
+                      text="União de Coimbra · Liga Arena"
+                      time="Há 18 min"
+                    />
+                    <ActivityItem
+                      icon="↗"
+                      tone="purple"
+                      title="Resultado submetido"
+                      text="Académica 3 — 1 Lousã FC"
+                      time="Há 1 hora"
+                    />
+                    <ActivityItem
+                      icon="＋"
+                      tone="orange"
+                      title="Inscrição pendente"
+                      text="Ribeira United · Taça Universitária"
+                      time="Há 3 horas"
+                    />
+                    <ActivityItem
+                      icon="◷"
+                      tone="blue"
+                      title="Jogo atualizado"
+                      text="AAC Futsal vs ISEC United"
+                      time="Ontem"
+                    />
+                  </div>
+                  <button
+                    className="activity-all"
+                    onClick={() =>
+                      notify("Estás a ver as atividades recentes.")
+                    }
+                  >
+                    Ver toda a atividade <ArrowRight size={14} />
+                  </button>
                 </div>
               </section>
             </>
