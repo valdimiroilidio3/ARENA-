@@ -102,10 +102,30 @@ function MatchCard({
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeDetails();
     };
+    const closeOnBack = () => {
+      setShowDetails(false);
+      window.requestAnimationFrame(() => openButton.current?.focus());
+    };
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("popstate", closeOnBack);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("popstate", closeOnBack);
+    };
   }, [showDetails]);
+  function openDetails() {
+    window.history.pushState(
+      { arenaOverlay: "match-details" },
+      "",
+      window.location.href,
+    );
+    setShowDetails(true);
+  }
   function closeDetails() {
+    if (window.history.state?.arenaOverlay === "match-details") {
+      window.history.back();
+      return;
+    }
     setShowDetails(false);
     window.requestAnimationFrame(() => openButton.current?.focus());
   }
@@ -171,7 +191,7 @@ function MatchCard({
         <button
           className="ls-open-details"
           ref={openButton}
-          onClick={() => setShowDetails(true)}
+          onClick={openDetails}
           aria-label={`Ver detalhes e opções para ${sides.home?.name || "equipa da casa"} contra ${sides.away?.name || "equipa visitante"}`}
         >
           Ver detalhes
@@ -227,13 +247,28 @@ function MatchCard({
     </article>
   );
 }
+const LIVE_CACHE_KEY = "arena-live-scores-cache-v1";
+function readLiveCache(): {
+  data: any[];
+  fetched_at: string;
+  cached_at: string;
+} | null {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || "null");
+    return Array.isArray(parsed?.data) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 export default function LiveScoresPage() {
-  const [fixtures, setFixtures] = useState<any[]>([]);
+  const initialCache = readLiveCache();
+  const [fixtures, setFixtures] = useState<any[]>(initialCache?.data || []);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [fetchedAt, setFetchedAt] = useState("");
+  const [fetchedAt, setFetchedAt] = useState(initialCache?.fetched_at || "");
   const [now, setNow] = useState(Date.now());
-  const [lastUpdated, setLastUpdated] = useState("");
+  const [lastUpdated, setLastUpdated] = useState(initialCache?.cached_at || "");
+  const [showingCached, setShowingCached] = useState(Boolean(initialCache));
   const refresh = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -249,6 +284,31 @@ export default function LiveScoresPage() {
         );
       const data = Array.isArray(body?.data) ? body.data : [];
       setFixtures(data);
+      setShowingCached(false);
+      const savedAt = new Date().toISOString();
+      const snapshot = data.map((fixture: any) => ({
+        id: fixture.id,
+        starting_at: fixture.starting_at,
+        participants: fixture.participants,
+        scores: fixture.scores,
+        events: fixture.events,
+        periods: fixture.periods,
+        league: fixture.league,
+        venue: fixture.venue,
+      }));
+      try {
+        localStorage.setItem(
+          LIVE_CACHE_KEY,
+          JSON.stringify({
+            data: snapshot,
+            fetched_at:
+              typeof body?.fetched_at === "string" ? body.fetched_at : savedAt,
+            cached_at: savedAt,
+          }),
+        );
+      } catch {
+        /* Storage can be unavailable or full; live data still works for this session. */
+      }
       setFetchedAt(
         typeof body?.fetched_at === "string"
           ? body.fetched_at
@@ -261,7 +321,13 @@ export default function LiveScoresPage() {
           ? e.message
           : "Falha ao contactar o serviço de resultados.",
       );
-      setFixtures([]);
+      const cached = readLiveCache();
+      if (cached) {
+        setFixtures(cached.data);
+        setFetchedAt(cached.fetched_at);
+        setLastUpdated(cached.cached_at);
+      }
+      setShowingCached(true);
     } finally {
       setLoading(false);
     }
@@ -270,9 +336,12 @@ export default function LiveScoresPage() {
     refresh();
     const poll = window.setInterval(refresh, 60000);
     const tick = window.setInterval(() => setNow(Date.now()), 1000);
+    const onOnline = () => void refresh();
+    window.addEventListener("online", onOnline);
     return () => {
       window.clearInterval(poll);
       window.clearInterval(tick);
+      window.removeEventListener("online", onOnline);
     };
   }, [refresh]);
   const ordered = useMemo(
@@ -313,6 +382,13 @@ export default function LiveScoresPage() {
           </span>
         )}
       </div>
+      {showingCached && fixtures.length > 0 && (
+        <div className="ls-cache-note" role="status">
+          A mostrar os últimos resultados guardados
+          {lastUpdated ? ` · ${new Date(lastUpdated).toLocaleString()}` : ""}.
+          Podem estar desatualizados.
+        </div>
+      )}
       {error && (
         <div className="ls-state error">
           <AlertTriangle size={18} />
