@@ -1,6 +1,6 @@
 # ARENA
 
-ARENA prototype built with React, TypeScript and Vite. Current competition and team records are browser-local; this repository does not yet include authentication or a database.
+ARENA prototype built with React, TypeScript and Vite. **App:** [https://arena-platform-beryl.vercel.app/app](https://arena-platform-beryl.vercel.app/app). Current competition and team records are browser-local; this repository does not yet include authentication or a database.
 
 ## Offline and mobile behavior
 
