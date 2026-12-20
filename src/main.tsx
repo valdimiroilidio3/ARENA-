@@ -6,6 +6,7 @@ import "./style.css";
 import "./light-theme.css";
 import "./runtime.css";
 import "./android.css";
+import "./privacy.css";
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

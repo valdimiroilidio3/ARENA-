@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0a">
+  <meta name="description" content="Política de privacidade da ARENA.">
+  <title>Privacidade · ARENA</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f5f7f2;color:#20251f;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:850px;margin:auto;padding:32px 20px 60px}.brand{display:inline-flex;align-items:center;gap:10px;color:#151812;text-decoration:none;font-size:18px;font-weight:850;letter-spacing:.08em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#b9ff00}.eyebrow{margin-top:38px;color:#69705f;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}h1{margin:7px 0 4px;font-size:36px;line-height:1.15;letter-spacing:-.04em}h2{margin:30px 0 8px;font-size:20px;line-height:1.3}p,li{color:#4c5347}p{margin:9px 0}ul{padding-left:23px}.notice{margin:20px 0;padding:14px 16px;border:1px solid #e6dbb4;border-radius:10px;background:#fff9e8;color:#5e512e}.delete-box{margin-top:34px;padding:18px;border:1px solid #dfe4d9;border-radius:12px;background:#fff}.delete-box h2{margin:0 0 5px}.delete-box button{min-height:46px;margin-top:10px;padding:0 16px;border:0;border-radius:8px;background:#293e31;color:#fff;font:inherit;font-weight:700;cursor:pointer}.delete-box button:focus-visible,a:focus-visible{outline:3px solid #72a727;outline-offset:3px}.delete-box [role=status]{min-height:24px;margin-top:8px;color:#405c32}.foot{margin-top:34px;padding-top:16px;border-top:1px solid #dfe4d9;color:#737a6d;font-size:13px}.foot a{color:#345b38}@media(max-width:600px){.wrap{padding:22px 16px 40px}h1{font-size:30px}h2{font-size:18px}}
+  </style>
+</head>
+<body><main class="wrap">
+  <a class="brand" href="/app"><span class="mark">A</span> ARENA</a>
+  <div class="eyebrow">Informação legal</div><h1>Política de privacidade</h1>
+  <p><strong>Última atualização: 18 de dezembro de 2026.</strong></p>
+  <div class="notice"><strong>Estado atual do produto:</strong> esta versão da ARENA é um protótipo sem criação de contas, autenticação ou sincronização de dados de organização com um perfil de utilizador. Os dados de gestão introduzidos ficam guardados neste navegador/dispositivo.</div>
+  <h2>1. Responsável pelo tratamento</h2>
+  <p>A aplicação é apresentada sob a marca ARENA. A entidade legal responsável e o respetivo contacto de privacidade têm de ser identificados pelo editor da aplicação antes da publicação. Esta página é um texto-base e não substitui a validação jurídica nem o preenchimento dessa identificação.</p>
+  <h2>2. Dados que ficam no dispositivo</h2>
+  <p>Quando utiliza as ferramentas de gestão, a aplicação pode guardar localmente nomes de equipas, modalidade, cidade, emblemas carregados, dados de competições, configurações, horários, recintos e resultados submetidos. Os emblemas carregados são guardados no armazenamento local do navegador; esta versão não os envia para um servidor ARENA. Não introduza dados pessoais desnecessários nos campos livres.</p>
+  <p>A aplicação também guarda em cache, no navegador, respostas desportivas públicas recentes (resultados live, jogos por data e consultas de competições) para permitir consulta posterior. Estes dados podem ficar desatualizados e são apresentados como tal. O service worker guarda o shell e ficheiros estáticos da aplicação; os pedidos <code>/api</code> não são guardados pelo service worker.</p>
+  <h2>3. Dados enviados a serviços externos</h2>
+  <ul>
+    <li>Os pedidos de resultados/fixtures são feitos pelo servidor ARENA aos fornecedores configurados (Sportmonks e/ou API-SPORTS). Os pedidos podem conter parâmetros desportivos como data, liga, época, equipa ou jogo. As chaves dos fornecedores são mantidas no servidor e não devem ser colocadas no browser.</li>
+    <li>O alojamento da aplicação é fornecido pela plataforma de deployment configurada pelo editor. Esta pode processar dados técnicos de ligação e registos de operação segundo a sua própria política e configuração.</li>
+    <li>Alguns emblemas/imagens apresentados podem ser carregados diretamente do endereço indicado pelo fornecedor desportivo; o acesso a esses endereços pode revelar ao respetivo host dados técnicos como endereço IP e user-agent.</li>
+    <li>Os links “Onde ver” abrem serviços de terceiros. Ao segui-los, passa a aplicar-se a política desses serviços; a ARENA não controla os dados que recolhem nem confirma disponibilidade ou direitos de transmissão.</li>
+    <li>As fontes tipográficas usam famílias disponíveis no dispositivo e alternativas de sistema; o CSS da aplicação não pede fontes ao Google Fonts.</li>
+  </ul>
+  <h2>4. Contas e eliminação</h2>
+  <p>Esta versão não permite criar contas ARENA e não mantém perfis autenticados num servidor; por isso, não existe atualmente uma conta remota para eliminar nem um pedido de eliminação de conta. Se a criação de contas for adicionada, a aplicação e esta política terão de ser atualizadas com um fluxo de eliminação dentro da app e um endereço web de pedido de eliminação antes dessa funcionalidade ser publicada.</p>
+  <div class="delete-box"><h2>Apagar dados locais deste navegador</h2><p>Remove os registos ARENA guardados neste navegador/dispositivo. Esta ação não apaga dados de outros dispositivos nem informações que serviços externos possam ter recebido.</p><button id="delete-local" type="button">Apagar dados locais</button><div id="delete-status" role="status" aria-live="polite"></div></div>
+  <h2>5. Segurança e retenção</h2>
+  <p>Os dados de gestão guardados localmente permanecem no navegador até serem apagados pelo botão acima, pela limpeza dos dados do site ou pela desinstalação/limpeza dos dados da app instalada. O armazenamento local não é um mecanismo de segurança, não sincroniza entre dispositivos e pode ser acessível a quem tenha acesso ao dispositivo. A retenção de registos técnicos do alojamento e dos fornecedores depende das respetivas configurações e políticas.</p>
+  <h2>6. Permissões do dispositivo</h2>
+  <p>O repositório web não solicita permissões Android nativas de localização, contactos, câmara, microfone ou notificações. O seletor de ficheiros só é utilizado se o utilizador escolher carregar um emblema. O editor deve confirmar as permissões do APK/manifesto Android final — o invólucro nativo não está incluído neste repositório.</p>
+  <h2>7. Contacto e alterações</h2>
+  <p>Antes da publicação, o editor deve substituir a indicação de entidade/contacto em falta por um contacto real de privacidade e rever esta política, o formulário Google Play “Segurança dos dados” e as práticas de todos os fornecedores habilitados.</p>
+  <div class="foot"><a href="/app">Voltar à ARENA</a> · Informação sujeita a revisão antes da publicação.</div>
+</main>
+<script>
+  document.getElementById('delete-local').addEventListener('click',()=>{
+    const status=document.getElementById('delete-status');
+    if(!window.confirm('Apagar todos os dados locais ARENA deste navegador? Esta ação não pode ser anulada.'))return;
+    try{for(const key of Object.keys(localStorage)){if(key.startsWith('arena-'))localStorage.removeItem(key)}status.textContent='Dados locais ARENA apagados deste navegador.'}
+    catch{status.textContent='Não foi possível apagar o armazenamento. Limpa os dados do site nas definições do navegador.'}
+  });
+</script>
+</body></html>

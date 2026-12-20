@@ -249,6 +249,10 @@ function App() {
               <Settings2 size={17} />
               <span>Definições</span>
             </button>
+            <a className="nav-item privacy-nav-link" href="/privacy.html">
+              <ShieldCheck size={17} />
+              <span>Privacidade</span>
+            </a>
             <button
               className="nav-item"
               onClick={() => notify("Centro de ajuda em preparação.")}
@@ -746,6 +750,9 @@ function App() {
           <footer>
             <span>© 2026 ARENA®</span>
             <span>FEITO PARA QUEM FAZ O JOGO.</span>
+            <a className="privacy-footer-link" href="/privacy.html">
+              Privacidade
+            </a>
             <button onClick={() => notify("Ajuda e suporte")}>
               Ajuda <CircleHelp size={13} />
             </button>
@@ -796,7 +803,11 @@ function App() {
                 </p>
                 <label className="field-label">
                   Nome da competição
-                  <input type="text" enterKeyHint="next" placeholder="Ex.: Liga de Verão 2026" />
+                  <input
+                    type="text"
+                    enterKeyHint="next"
+                    placeholder="Ex.: Liga de Verão 2026"
+                  />
                 </label>
                 <label className="field-label">
                   Modalidade
